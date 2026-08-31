@@ -81,7 +81,8 @@ Deeper diagrams (data, train, serve sequence, eval gates, CLI map):
 | Doc | Purpose |
 |---|---|
 | [`docs/DATA_CONTRACT.md`](docs/DATA_CONTRACT.md) | Schema **v2**, prompts, splits, manifests, Phase-1 checklist |
-| [`docs/EVAL_PROTOCOL.md`](docs/EVAL_PROTOCOL.md) | Fixtures, metrics, Gate B / C |
+| [`docs/EVAL_PROTOCOL.md`](docs/EVAL_PROTOCOL.md) | Fixtures, metrics, Gate B / C + prompt-only diagnostics |
+| [`docs/PROMPT_ONLY.md`](docs/PROMPT_ONLY.md) | Parallel no-training LLM play plan (not Gate B/C) |
 | [`docs/SEED_REGISTRY.md`](docs/SEED_REGISTRY.md) | Disjoint seed ranges |
 | [`docs/TEACHER_POV.md`](docs/TEACHER_POV.md) | Teacher vs learner observability |
 

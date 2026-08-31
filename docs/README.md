@@ -17,7 +17,8 @@ Navigation hub for catan-llm documentation.
 | Doc | Topic |
 |---|---|
 | [DATA_CONTRACT.md](DATA_CONTRACT.md) | Schema v2, prompts, splits, manifests |
-| [EVAL_PROTOCOL.md](EVAL_PROTOCOL.md) | Fixtures + Gate B / C |
+| [EVAL_PROTOCOL.md](EVAL_PROTOCOL.md) | Fixtures + Gate B / C + prompt-only diagnostics |
+| [PROMPT_ONLY.md](PROMPT_ONLY.md) | No-training LLM play plan (parallel workstream) |
 | [SEED_REGISTRY.md](SEED_REGISTRY.md) | Seed ranges |
 | [TEACHER_POV.md](TEACHER_POV.md) | Teacher vs learner POV |
 

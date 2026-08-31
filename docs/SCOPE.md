@@ -11,6 +11,7 @@ Plan tightened after post-spike review (2026-07-30); Phase 0.5 + Phase 1 exited 
 - [`ARCHITECTURE.md`](ARCHITECTURE.md) — system + module architecture (as implemented)
 - [`DATA_CONTRACT.md`](DATA_CONTRACT.md) — trajectory **schema v2**, renderer parity, splits, manifests
 - [`EVAL_PROTOCOL.md`](EVAL_PROTOCOL.md) — fixed fixtures, metrics, promotion gates
+- [`PROMPT_ONLY.md`](PROMPT_ONLY.md) — **parallel** no-training play plan (not Gate B/C)
 - [`TRAINING.md`](TRAINING.md) / [`SERVING.md`](SERVING.md) / [`SPECTATE.md`](SPECTATE.md) — ops how-tos
 - [`ENV_BLACKWELL.md`](ENV_BLACKWELL.md) — local 5060 Ti / PyTorch / vLLM pin plan
 - [`SEED_REGISTRY.md`](SEED_REGISTRY.md) — disjoint seed ranges (train/val/test/holdout/champion)
@@ -385,6 +386,7 @@ Data generation itself is CPU-only and cheap; the GPU budget is dominated by RL 
 18. **Headline eval format → 4-player.** `ab-4p` / `ladder-4p` are primary; 1v1 is secondary diagnostic.
 19. **“Beats WeightedRandom” → same-fixture win-share comparison**, not absolute candidate WR > 50% in a 4p table.
 20. **Handoff base → `main` only** (no long-lived feature branches).
+21. **Prompt-only is a parallel comparison workstream** ([`PROMPT_ONLY.md`](PROMPT_ONLY.md)). It does not replace SFT/GRPO, cannot claim Gate B/C, and must not change the canonical SFT renderer. Play prompts use a separate `PLAY_PROMPT_VERSION`.
 
 ## 13. References
 
@@ -432,3 +434,4 @@ Engineering skills are vendored under `.cursor/skills/engineering/`. They are **
 | 2026-07-30 | Base model lock → `Qwen/Qwen3.5-9B` (Qwen3-8B-Instruct no longer resolves; Qwen3.5 has no dense 8B). |
 | 2026-07-31 | Local 5060 Ti 16GB declared no-go for Qwen3.5-9B QLoRA train; ticket 09 exits via rental smoke. |
 | 2026-07-31 | Ticket 09 / T8 **go** on HF Jobs L40S; revision `c202236235762e1c871ad0ccb60c8ee5ba337b9a` pinned; Phase 1 unblocked. |
+| 2026-08-31 | Parallel **prompt-only** workstream: [`PROMPT_ONLY.md`](PROMPT_ONLY.md). Does not replace Phase 2/3 or Gate B/C. |
