@@ -92,3 +92,20 @@ def test_split_by_game_key_deterministic_not_uuid():
 def test_unknown_seed_range():
     with pytest.raises(KeyError):
         get_seed_range("not_a_real_range")
+
+
+def test_prompt_only_seed_ranges_allocated_and_disjoint():
+    ranges = load_seed_registry()
+    probe = ranges["prompt_only_probe"]
+    ab = ranges["prompt_only_ab"]
+    assert probe.start == 400_000
+    assert probe.count == 200
+    assert probe.end == 400_200
+    assert ab.start == 401_000
+    assert ab.end == 401_200
+    assert probe.end <= ab.start
+    hold = ranges["eval_holdout"]
+    ladder = ranges["ladder_sft_gate"]
+    for rng in (probe, ab):
+        assert not (rng.start < hold.end and hold.start < rng.end)
+        assert not (rng.start < ladder.end and ladder.start < rng.end)

@@ -63,6 +63,35 @@ Minimum: **≥1000 finished games**.
 | `ab-1v1-mirror` | candidate vs AlphaBeta, seat-swapped pairs — **diagnostic only**; not the headline Catan claim (2p is non-standard) |
 | `wr-1v1-mirror` | candidate vs WeightedRandom pairs — optional extra evidence |
 
+### 2.4 Prompt-only diagnostics (not a promotion gate)
+
+Turn-by-turn play with an **untrained** instruct / frontier model. Normative plan:
+[`PROMPT_ONLY.md`](PROMPT_ONLY.md).
+
+| Probe | Games | `vps_to_win` | Seed range | Purpose |
+|---|---:|---:|---|---|
+| P0 plumbing | 1 | 6 | `prompt_only_probe` or `dev_adhoc` | Finish + counters; unpublished if `dev_adhoc` |
+| P1 format floor | 8 | 8 | `prompt_only_probe` | Post-retry legality ≥ 0.95 or **abort** |
+| P2 snapshot | 40 | 10 | `prompt_only_probe` | Skill snapshot (wide Wilson CIs) |
+| P3 comparison | 200 | 10 | **`ladder_sft_gate`** | Same games as Gate B; still **not** Gate B |
+| Optional AB look | 40 | 10 | `prompt_only_ab` | Curiosity; **not** Gate C |
+
+Rules:
+
+1. Reports MUST set `workstream: "prompt-only"` and `promotion.gate_b` /
+   `promotion.gate_c` to `false`.
+2. `candidate_kind` is `prompt-only` (or `prompt+ab-tool` if a search/value
+   oracle is attached — declare it).
+3. “Beats WeightedRandom” remains same-table win-share (§4.5). A 40-game
+   snapshot is **not** a Gate B claim.
+4. Record `PLAY_PROMPT_VERSION` when a non-canonical play prompt is used;
+   still record canonical `prompt_version`.
+5. Count retries separately from `first_legal` fallback. Auto-play rules in
+   §4 still apply.
+6. Default headline decoding for prompt-only: temperature 0.0, `max_tokens`
+   512, `max_retries` 2. SFT / Gate B stays 128 / no retries.
+7. Live ladders require a cost cap (`PROMPT_ONLY.md` D14). CI uses mock only.
+
 ## 3. Metrics (required in every report)
 
 | Metric | Definition |

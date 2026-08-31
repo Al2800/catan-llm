@@ -42,11 +42,19 @@ Source of truth for outstanding work. Derived from [`SCOPE.md`](../SCOPE.md) and
 | [23](issues/23-self-play-iteration.md) | Self-play iteration loop | 4 | blocked | 21 |
 | [24](issues/24-live-spectate.md) | Live spectate UX | 4 | done | 16 (done) |
 | [25](issues/25-blog-writeup.md) | Blog write-up + publishable artifacts | 4 | blocked | 21 |
+| [26](issues/26-prompt-only-contract.md) | Prompt-only contract (spec, seeds, protocol) | parallel | done | — |
+| [27](issues/27-prompt-only-retry-loop.md) | Retry-on-illegal decide loop | parallel | ready-for-agent | 26 |
+| [28](issues/28-play-prompt-family.md) | Play-prompt family (non-canonical) | parallel | ready-for-agent | 26 |
+| [29](issues/29-provider-play-client.md) | Provider-aware play client | parallel | ready-for-agent | 26 |
+| [30](issues/30-prompt-only-arena.md) | Prompt-only arena + cost/abort + resume | parallel | blocked | 27, 29 |
+| [31](issues/31-high-leverage-hybrid.md) | High-leverage hybrid seat | parallel | blocked | 27, 30 |
+| [32](issues/32-prompt-only-fewshot.md) | Few-shot retrieval from expert-v1 | parallel | blocked | 28, 30 |
 
 ## Frontier right now (can start)
 
 - **17** claimed — full rental QLoRA SFT + Gate B 200-game ladder (`scripts/rental_sft_gate_b.py`)
 - **24** done — `catan-spectate --watch` + replay JSON ([`SPECTATE.md`](../SPECTATE.md))
+- **Prompt-only (parallel, not Gate B):** [26](issues/26-prompt-only-contract.md) done — spec [`PROMPT_ONLY.md`](../PROMPT_ONLY.md). Frontier: **27**, **28**, **29**
 - Prefer Mac/local CPU for long data burns; QLoRA train stays on rental (≥24GB)
 - Upload Mac holdout to HF before Gate B (see phase1 quality sign-off follow-ups)
 

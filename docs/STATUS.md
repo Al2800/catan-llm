@@ -1,6 +1,6 @@
 # Project status — where we are
 
-**Updated:** 2026-07-31  
+**Updated:** 2026-08-31  
 **Current phase:** **Phase 2 — SFT model v1** (ticket **17** in progress)  
 **Ticket index:** [`tickets/BACKLOG.md`](tickets/BACKLOG.md)
 
@@ -47,12 +47,20 @@ Full vision, risks, and locked decisions: [`SCOPE.md`](SCOPE.md).
 - **Ops:** upload Mac `eval-holdout-v1` to HF before holdout-based evals.
 - **Docs/PR:** land current branch work onto `main` (owner prefers `main`).
 
+## Parallel workstream (not Phase 2)
+
+**Prompt-only play** (no weight updates): sit an off-the-shelf LLM at the
+existing `LLMPlayer` table, prove it chose (retry-on-illegal), publish an
+honest baseline. Plan: [`PROMPT_ONLY.md`](PROMPT_ONLY.md). Tickets **26**
+(done) → **27/28/29** ready. This does **not** replace ticket 17 or Gate B/C.
+
 ## Next (after 17)
 
 1. **18** — failure taxonomy v1 (why the model loses).
 2. **19** — fill [`RL_SPEC.md`](RL_SPEC.md).
 3. **20 → 21** — GRPO loop → Gate C vs AlphaBeta.
 4. Optional longer SFT (toward 1 epoch) if Gate B format is good but skill is short.
+5. Optional: prompt-only **27** (retry loop) if measuring a frontier baseline.
 
 ## Expectation for the 2000-step SFT
 

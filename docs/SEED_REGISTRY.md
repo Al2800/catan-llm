@@ -17,12 +17,15 @@ Update this table in the same PR that allocates a new range.
 | `champion_ab` | 300_000 | 2_000 | 302_000 | Phase-3 AlphaBeta fixture (≥1000 finished) | reserved |
 | `champion_ab_rerun` | 302_000 | 2_000 | 304_000 | Independent reproducibility rerun | reserved |
 | `hw_smoke` | 900_000 | 100 | 900_100 | Local 8B / tiny smokes only | reserved |
+| `prompt_only_probe` | 400_000 | 200 | 400_200 | Prompt-only P0–P2 (1 / 8 / 40 games); not Gate B | reserved |
+| `prompt_only_ab` | 401_000 | 200 | 401_200 | Prompt-only optional AlphaBeta look; not Gate C | reserved |
 | `dev_adhoc` | 9_000_000 | 1_000 | 9_001_000 | Local debugging; never publish numbers from here | open |
 
 ## Rules
 
 1. Training data may only use `train_*` / `val_split_pool` ranges.
-2. Published eval numbers may only use `eval_holdout`, `ladder_*`, or `champion_*`.
+2. Published eval numbers may only use `eval_holdout`, `ladder_*`, `champion_*`,
+   or `prompt_only_*` (prompt-only reports only — never Gate B/C).
 3. Once a `champion_*` range is used in a promotion report, it is **immutable** for that protocol version.
 4. New ranges are appended below existing ones; never reuse a retired range for a different purpose.
 5. Configs (e.g. `configs/qwen3.5-9b-qlora.yaml`) must reference a **name** from this table, not a magic number alone.

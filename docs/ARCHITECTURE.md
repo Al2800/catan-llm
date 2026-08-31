@@ -236,4 +236,5 @@ See [`TEACHER_POV.md`](TEACHER_POV.md). CI greps rationale leakage patterns.
 | [`TRAINING.md`](TRAINING.md) | How to run QLoRA + Jobs |
 | [`SERVING.md`](SERVING.md) / [`SPECTATE.md`](SPECTATE.md) | Deploy & watch |
 | [`DATA_CONTRACT.md`](DATA_CONTRACT.md) / [`EVAL_PROTOCOL.md`](EVAL_PROTOCOL.md) | Contracts |
+| [`PROMPT_ONLY.md`](PROMPT_ONLY.md) | Parallel no-training play plan (not Gate B/C) |
 | [`tickets/BACKLOG.md`](tickets/BACKLOG.md) | Work queue |

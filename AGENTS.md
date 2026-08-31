@@ -18,14 +18,15 @@ Phase 0 / 0.5 / 1 are **done**. Do not re-litigate “block ≥100k until 0.5”
 2. [`docs/SCOPE.md`](docs/SCOPE.md) — goals, phases, locked decisions  
 3. [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — system + module map  
 4. [`docs/DATA_CONTRACT.md`](docs/DATA_CONTRACT.md) — schema **v2**, prompts, splits  
-5. [`docs/EVAL_PROTOCOL.md`](docs/EVAL_PROTOCOL.md) — fixtures & promotion gates  
-6. [`docs/SEED_REGISTRY.md`](docs/SEED_REGISTRY.md) — only allowed seed ranges  
-7. [`docs/TRAINING.md`](docs/TRAINING.md) — QLoRA / rental ops  
-8. [`docs/SERVING.md`](docs/SERVING.md) / [`docs/SPECTATE.md`](docs/SPECTATE.md) — deploy & watch  
-9. [`docs/ENV_BLACKWELL.md`](docs/ENV_BLACKWELL.md) — local GPU stack  
-10. [`docs/tickets/BACKLOG.md`](docs/tickets/BACKLOG.md) — **ticket index**  
-11. [`docs/RL_SPEC.md`](docs/RL_SPEC.md) — **must fill before GRPO**  
-12. [`docs/agents/issue-tracker.md`](docs/agents/issue-tracker.md) — local ticket conventions  
+5. [`docs/EVAL_PROTOCOL.md`](docs/EVAL_PROTOCOL.md) — fixtures & promotion gates
+6. [`docs/PROMPT_ONLY.md`](docs/PROMPT_ONLY.md) — parallel no-training play (not Gate B/C)
+7. [`docs/SEED_REGISTRY.md`](docs/SEED_REGISTRY.md) — only allowed seed ranges
+8. [`docs/TRAINING.md`](docs/TRAINING.md) — QLoRA / rental ops  
+9. [`docs/SERVING.md`](docs/SERVING.md) / [`docs/SPECTATE.md`](docs/SPECTATE.md) — deploy & watch  
+10. [`docs/ENV_BLACKWELL.md`](docs/ENV_BLACKWELL.md) — local GPU stack  
+11. [`docs/tickets/BACKLOG.md`](docs/tickets/BACKLOG.md) — **ticket index**  
+12. [`docs/RL_SPEC.md`](docs/RL_SPEC.md) — **must fill before GRPO**  
+13. [`docs/agents/issue-tracker.md`](docs/agents/issue-tracker.md) — local ticket conventions  
 
 Historical Phase 0.5 cards: [`docs/PHASE0_5_TASKS.md`](docs/PHASE0_5_TASKS.md) (complete).
 
